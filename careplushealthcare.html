@@ -1,0 +1,1076 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarePlus - Advanced Healthcare</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #ffffff;
+    color: #19384d;
+}
+
+:root {
+    --blue: #075078;
+    --teal: #13a6a0;
+    --light: #eff8fa;
+    --gray: #687f8d;
+}
+
+/* NAVIGATION */
+
+header {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px #0000000c;
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.logo span {
+    color: var(--teal);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: #34566a;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+nav ul a:hover {
+    color: var(--teal);
+}
+
+.nav-button {
+    background: var(--teal);
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.menu {
+    display: none;
+    border: none;
+    background: var(--light);
+    color: var(--blue);
+    padding: 9px 13px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+
+.hero {
+    background: var(--light);
+    padding: 80px 7%;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    min-height: 570px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.tag {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    color: var(--blue);
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    color: var(--teal);
+}
+
+.hero p {
+    color: var(--gray);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+.hero-buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.primary-btn {
+    background: linear-gradient(100deg, #0879a8, #13a6a0);
+    color: white;
+    padding: 15px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px #0879a833;
+}
+
+.secondary-btn {
+    border: 1px solid var(--teal);
+    color: var(--blue);
+    padding: 15px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 180px 180px 20px 20px;
+    box-shadow: 0 20px 50px #073b5c25;
+}
+
+/* SEARCH */
+
+.search-area {
+    max-width: 1100px;
+    margin: -30px auto 0;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px #073b5c18;
+    display: flex;
+    gap: 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.search-area input,
+.search-area select {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #dce9ed;
+    border-radius: 8px;
+    outline: none;
+}
+
+.search-area button {
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 15px 25px;
+    cursor: pointer;
+}
+
+/* COMMON SECTION */
+
+section {
+    scroll-margin-top: 85px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    color: var(--blue);
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.section-title p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* ABOUT */
+
+.about {
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-image,
+.about-content {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.about-content h2 {
+    font-size: 38px;
+    color: var(--blue);
+    margin: 18px 0;
+}
+
+.about-content p {
+    color: var(--gray);
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.stats {
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.stats h3 {
+    color: var(--teal);
+    font-size: 28px;
+}
+
+.stats span {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+/* SPECIALITIES */
+
+.services {
+    padding: 90px 8%;
+    background: #f4fafb;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: white;
+    padding: 30px;
+    border: 1px solid #e5eff1;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px #073b5c15;
+    border-color: var(--teal);
+}
+
+.service-icon {
+    width: 55px;
+    height: 55px;
+    background: #e6f6f5;
+    color: var(--teal);
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.service-card h3 {
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* DOCTORS */
+
+.doctors {
+    padding: 90px 8%;
+}
+
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.doctor-card {
+    border: 1px solid #e5eff1;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.doctor-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px #073b5c18;
+}
+
+.doctor-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.doctor-info {
+    padding: 22px;
+}
+
+.doctor-info h3 {
+    color: var(--blue);
+    margin-bottom: 8px;
+}
+
+.doctor-info p {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+/* APPOINTMENT */
+
+.appointment {
+    padding: 90px 8%;
+    background: linear-gradient(120deg, #073b5c, #087d93);
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.appointment-content {
+    flex: 1;
+    color: white;
+}
+
+.appointment-content h2 {
+    font-size: 40px;
+    margin: 20px 0;
+}
+
+.appointment-content p {
+    color: #d0e6ed;
+    line-height: 1.8;
+}
+
+.appointment-form {
+    flex: 1;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+}
+
+.appointment-form h3 {
+    color: var(--blue);
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.appointment-form input,
+.appointment-form select,
+.appointment-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #dce9ed;
+    border-radius: 8px;
+    outline: none;
+}
+
+.appointment-form input:focus,
+.appointment-form select:focus,
+.appointment-form textarea:focus {
+    border-color: var(--teal);
+}
+
+.appointment-form textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.appointment-form button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background: var(--teal);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.appointment-form button:hover {
+    background: var(--blue);
+}
+
+/* CONTACT */
+
+.contact {
+    padding: 75px 8%;
+    text-align: center;
+    background: var(--light);
+}
+
+.contact h2 {
+    font-size: 32px;
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.contact p {
+    color: var(--gray);
+    margin: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #062f49;
+    color: white;
+    padding: 55px 8% 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 45px;
+    padding-bottom: 40px;
+}
+
+footer h2,
+footer h3 {
+    margin-bottom: 18px;
+}
+
+footer p,
+footer a {
+    display: block;
+    color: #b4cbd5;
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 2.1;
+}
+
+footer a:hover {
+    color: var(--teal);
+}
+
+.copyright {
+    border-top: 1px solid #ffffff25;
+    text-align: center;
+    padding-top: 20px;
+    color: #a6bfcb;
+    font-size: 12px;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content,
+.hero-image {
+    animation: fadeUp 1s ease;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 850px) {
+
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px;
+        flex-direction: column;
+        box-shadow: 0 10px 20px #00000010;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .hero,
+    .about,
+    .appointment {
+        flex-direction: column;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-image img {
+        height: 320px;
+    }
+
+    .search-area {
+        margin: 20px;
+        flex-direction: column;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .doctor-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+
+    .hero {
+        padding: 55px 7%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .service-grid,
+    .doctor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        gap: 15px;
+    }
+
+    .about-content h2,
+    .appointment-content h2 {
+        font-size: 30px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<nav>
+
+    <div class="logo">
+        <span>✚</span> CarePlus
+    </div>
+
+    <ul id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Specialities</a></li>
+        <li><a href="#doctors">Doctors</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#appointment" class="nav-button">
+        Book Appointment
+    </a>
+
+    <button class="menu" id="menuButton">☰</button>
+
+</nav>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="tag">
+            YOUR HEALTH, OUR PRIORITY
+        </span>
+
+        <h1>
+            Better Healthcare.
+            <span>Better Life.</span>
+        </h1>
+
+        <p>
+            Experience world-class healthcare with expert doctors,
+            advanced medical technology and compassionate patient care.
+            Your health is our responsibility.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#appointment" class="primary-btn">
+                Book Appointment →
+            </a>
+
+            <a href="#services" class="secondary-btn">
+                Explore Services
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+        src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=1000"
+        alt="Doctor providing healthcare">
+
+    </div>
+
+</section>
+
+
+<!-- DOCTOR SEARCH -->
+
+<div class="search-area">
+
+    <input type="text" id="doctorSearch"
+    placeholder="Search doctor or speciality">
+
+    <select id="departmentSearch">
+        <option value="">Select Department</option>
+        <option>Cardiology</option>
+        <option>Neurology</option>
+        <option>Orthopaedics</option>
+        <option>Oncology</option>
+        <option>Paediatrics</option>
+    </select>
+
+    <button onclick="searchDoctor()">
+        Search Doctor
+    </button>
+
+</div>
+
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="about-image">
+
+        <img
+        src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900"
+        alt="Medical professionals">
+
+    </div>
+
+    <div class="about-content">
+
+        <span class="tag">ABOUT CAREPLUS</span>
+
+        <h2>Healthcare Designed Around You.</h2>
+
+        <p>
+            At CarePlus, we believe healthcare is more than
+            just treatment. It is about trust, compassion,
+            innovation and dedication.
+
+            Our experienced medical professionals are committed
+            to delivering quality healthcare services.
+        </p>
+
+        <div class="stats">
+
+            <div>
+                <h3>150+</h3>
+                <span>Expert Doctors</span>
+            </div>
+
+            <div>
+                <h3>30+</h3>
+                <span>Specialities</span>
+            </div>
+
+            <div>
+                <h3>24/7</h3>
+                <span>Patient Support</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+    <div class="section-title">
+
+        <span class="tag">OUR SPECIALITIES</span>
+
+        <h2>Comprehensive Healthcare Services</h2>
+
+        <p>Advanced treatment with expert medical professionals.</p>
+
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <div class="service-icon">♡</div>
+            <h3>Cardiology</h3>
+            <p>Advanced heart care, diagnosis and cardiac treatment.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">✚</div>
+            <h3>Neurology</h3>
+            <p>Specialised treatment for brain and nervous system disorders.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">✧</div>
+            <h3>Orthopaedics</h3>
+            <p>Expert bone, joint and spine treatment.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">⌁</div>
+            <h3>Oncology</h3>
+            <p>Personalised cancer treatment and comprehensive care.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">☼</div>
+            <h3>Gastroenterology</h3>
+            <p>Diagnosis and treatment of digestive conditions.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">❋</div>
+            <h3>Paediatrics</h3>
+            <p>Specialised healthcare services for children.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DOCTORS -->
+
+<section class="doctors" id="doctors">
+
+    <div class="section-title">
+
+        <span class="tag">OUR MEDICAL TEAM</span>
+
+        <h2>Meet Our Expert Doctors</h2>
+
+        <p>Professional care from experienced medical specialists.</p>
+
+    </div>
+
+    <div class="doctor-grid">
+
+        <div class="doctor-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700"
+            alt="Doctor">
+
+            <div class="doctor-info">
+                <h3>Dr. Arjun Mehta</h3>
+                <p>Senior Consultant - Cardiology</p>
+            </div>
+
+        </div>
+
+        <div class="doctor-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=700"
+            alt="Doctor">
+
+            <div class="doctor-info">
+                <h3>Dr. Ananya Sharma</h3>
+                <p>Senior Consultant - Neurology</p>
+            </div>
+
+        </div>
+
+        <div class="doctor-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=700"
+            alt="Doctor">
+
+            <div class="doctor-info">
+                <h3>Dr. Rohan Kapoor</h3>
+                <p>Consultant - Orthopaedics</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- APPOINTMENT -->
+
+<section class="appointment" id="appointment">
+
+    <div class="appointment-content">
+
+        <span class="tag">BOOK AN APPOINTMENT</span>
+
+        <h2>Your Health Deserves The Best Care.</h2>
+
+        <p>
+            Schedule a consultation with our specialists.
+            Fill in the details and submit your appointment request.
+        </p>
+
+    </div>
+
+    <form class="appointment-form" id="appointmentForm">
+
+        <h3>Request an Appointment</h3>
+
+        <input type="text"
+        placeholder="Full Name"
+        required>
+
+        <input type="tel"
+        placeholder="Phone Number"
+        pattern="[0-9+\-\s]{7,16}"
+        required>
+
+        <input type="email"
+        placeholder="Email Address"
+        required>
+
+        <select required>
+            <option value="">Choose Department</option>
+            <option>Cardiology</option>
+            <option>Neurology</option>
+            <option>Orthopaedics</option>
+            <option>Oncology</option>
+            <option>Paediatrics</option>
+        </select>
+
+        <textarea
+        placeholder="Describe your requirement"></textarea>
+
+        <button type="submit">
+            Submit Appointment Request →
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <span class="tag">GET IN TOUCH</span>
+
+    <h2>We're Here To Help You</h2>
+
+    <p>Have questions? Contact our healthcare support team.</p>
+
+    <p>Phone: +91 9765432190</p>
+
+    <p>Email: sunny733732@gmail.com</p>
+
+    <p>Location: India</p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+            <h2>✚ CarePlus</h2>
+            <p>
+                Delivering compassionate healthcare
+                for a healthier tomorrow.
+            </p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Specialities</a>
+            <a href="#doctors">Doctors</a>
+        </div>
+
+        <div>
+            <h3>Patient Support</h3>
+            <a href="#appointment">Book Appointment</a>
+            <a href="#contact">Contact Us</a>
+            <a href="#contact">Patient Support</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 CarePlus Healthcare. All Rights Reserved.
+        Educational demonstration website.
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// Mobile navigation
+
+const menuButton = document.getElementById("menuButton");
+
+const navLinks = document.getElementById("navLinks");
+
+menuButton.addEventListener("click", function() {
+
+    navLinks.classList.toggle("active");
+
+});
+
+
+// Close mobile navigation after clicking a link
+
+document.querySelectorAll("#navLinks a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("active");
+
+    });
+
+});
+
+
+// Doctor search demonstration
+
+function searchDoctor() {
+
+    const doctor = document.getElementById("doctorSearch").value.trim();
+
+    const department = document.getElementById("departmentSearch").value;
+
+    if (doctor === "" && department === "") {
+
+        alert("Please enter a doctor name or select a department.");
+
+        return;
+
+    }
+
+    document.getElementById("doctors").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    alert("Search demonstration: Connect a doctor database to display actual matching results.");
+
+}
+
+
+// Appointment form demonstration
+
+document.getElementById("appointmentForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    alert("Thank you! Your appointment request has been submitted in this demo.");
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
